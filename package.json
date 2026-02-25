@@ -1,0 +1,64 @@
+{
+  "name": "observation-framework",
+  "version": "0.1.0",
+  "description": "Provenance-first observation pipeline framework with SQLite backend",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "observation-framework": "dist/cli/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "build:watch": "tsc --watch",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "lint": "eslint 'src/**/*.ts' 'tests/**/*.ts'",
+    "lint:fix": "eslint 'src/**/*.ts' 'tests/**/*.ts' --fix",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist coverage",
+    "cli": "node dist/cli/index.js",
+    "cli:dev": "npx ts-node src/cli/index.ts",
+    "prepublishOnly": "npm run lint && npm run typecheck && npm run test && npm run build",
+    "release": "npm run lint && npm run typecheck && npm run test && npm run build && commit-and-tag-version",
+    "release:first": "npm run lint && npm run typecheck && npm run test && npm run build && commit-and-tag-version --first-release",
+    "release:major": "npm run lint && npm run typecheck && npm run test && npm run build && commit-and-tag-version --release-as major",
+    "release:minor": "npm run lint && npm run typecheck && npm run test && npm run build && commit-and-tag-version --release-as minor",
+    "release:patch": "npm run lint && npm run typecheck && npm run test && npm run build && commit-and-tag-version --release-as patch",
+    "release:dry": "commit-and-tag-version --dry-run",
+    "postrelease": "git push --follow-tags origin main"
+  },
+  "keywords": [
+    "observation",
+    "provenance",
+    "pipeline",
+    "sqlite",
+    "framework"
+  ],
+  "author": "",
+  "license": "ISC",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ahoog42/observation-framework.git"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.6.2",
+    "commander": "^14.0.3",
+    "dotenv": "^17.3.1"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^25.3.0",
+    "@typescript-eslint/eslint-plugin": "^8.56.1",
+    "@typescript-eslint/parser": "^8.56.1",
+    "commit-and-tag-version": "^12.6.1",
+    "eslint": "^10.0.1",
+    "eslint-config-prettier": "^10.1.8",
+    "jest": "^30.2.0",
+    "ts-jest": "^29.4.6",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3",
+    "umzug": "^3.8.2"
+  }
+}
